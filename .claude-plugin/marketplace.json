@@ -1,0 +1,25 @@
+{
+  "name": "ui-craft-marketplace",
+  "owner": {
+    "name": "Mingsheng Fu (baimocn)"
+  },
+  "metadata": {
+    "description": "墨构 (UI Craft)：融合六大厂官方设计规范、八大开源 UI 动效库、反 AI 味美学、静态门禁与多视口视觉闭环的全方位前端设计技能引擎",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ui-craft",
+      "description": "全方位前端设计与视觉工程 Skill（v1.0）：六大厂官方设计规范路由 + DESIGN.md / Design Tokens 脚手架 + 八大开源 UI 动效库实战选型 + 反 AI 模板味美学 + check_design.py 静态门禁 + 浏览器多视口截图验收闭环。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Mingsheng Fu (baimocn)"
+      },
+      "license": "MIT",
+      "source": "./",
+      "skills": [
+        "./skills/ui-craft"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# 第三方规范与开源项目致谢 (NOTICE)
+
+本项目（墨构 / UI Craft）以 MIT License 开源，其设计方法论、参数基线与动效选型参考并致谢以下公开设计系统规范与开源项目：
+
+## 一、公开官方设计系统规范
+
+1. **Apple Human Interface Guidelines (HIG)** — https://developer.apple.com/design/human-interface-guidelines
+2. **Google Material Design 3 (M3)** — https://m3.material.io/foundations/layout/understanding-layout/overview
+3. **Microsoft Fluent 2 Design System** — https://fluent2.microsoft.design/layout
+4. **IBM Carbon Design System** — https://carbondesignsystem.com/elements/spacing/overview/
+5. **Atlassian Design System** — https://atlassian.design/foundations/spacing
+6. **Ant Design** — https://ant.design/docs/spec/layout
+
+## 二、开源 UI 动效与交互库
+
+1. **Liquid Glass React** — https://github.com/rdev/liquid-glass-react
+2. **Motion** (formerly Framer Motion) — https://github.com/motiondivision/motion
+3. **NumberFlow** — https://github.com/barvian/number-flow
+4. **dnd kit** — https://github.com/clauderic/dnd-kit
+5. **Animate UI** — https://github.com/imskyleen/animate-ui
+6. **React Bits** — https://github.com/DavidHDev/react-bits
+7. **Magic UI** — https://github.com/magicuidesign/magic-ui
+8. **Bézier Easing** — https://github.com/gre/bezier-easing
+
+以上规范与开源库均归其各自原作者与组织所有，本项目仅提炼公开工程最佳实践、选型决策矩阵与自动化质量门禁脚本，不包含任何专有资产或商业素材。

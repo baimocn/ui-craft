@@ -1,0 +1,17 @@
+{
+  "name": "ui-craft",
+  "displayName": "墨构 UI Craft",
+  "version": "1.0.0",
+  "description": "全方位前端设计与视觉工程技能引擎：内置 Apple HIG / Material Design 3 / Fluent 2 / IBM Carbon / Atlassian / Ant Design 六大厂官方设计规范路由与 DESIGN.md 单一真相源，集成 8 大顶级开源 UI 动效库选型调优指南、反 AI 模板味美学准则、程序化静态设计门禁与浏览器真机多视口视觉验收闭环。",
+  "author": {
+    "name": "Mingsheng Fu (baimocn)",
+    "url": "https://github.com/baimocn"
+  },
+  "homepage": "https://github.com/baimocn/ui-craft",
+  "repository": "https://github.com/baimocn/ui-craft",
+  "suggestedPrompts": [
+    "用墨构按当前项目类型在根目录生成 DESIGN.md 与 tokens.css，锁定大厂设计体系和 Design Tokens 后再开发前端页面",
+    "参考墨构的 8 大开源 UI 动效库选型表，为当前页面挑选最克制且贴合的微交互与弹簧布局动效并调优缓动曲线",
+    "运行墨构 check_design.py 门禁扫描前端代码中的魔法数字、硬编码色值与 AI 模板味，再做多视口渲染截图验收闭环"
+  ]
+}
