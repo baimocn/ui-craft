@@ -1,19 +1,19 @@
 # 八大开源 UI 动效库选型指南与本地内嵌套件（`motion-kit`）手册
 
-好动效的核心不是「炫技转圈」，而是**解释空间关系、消除状态跳变、提供物理触感**。本卷基于对 8 个上游开源仓库的源码与协议审计，将可合法内嵌的高价值核心源码精简沉淀到本地 `assets/motion-kit/`（从 ~706 MB 原始仓库裁剪至 ~240 KB），并给出按需植入命令、调优参数与非 React 降级方案。
+好动效的核心不是「炫技转圈」，而是**解释空间关系、消除状态跳变、提供物理触感**。本卷基于对 8 个上游开源仓库的源码与协议审计，将可合法内嵌的高价值核心源码精简沉淀到本地 `assets/motion-kit/`（从 ~706 MB 原始仓库裁剪至 ~840 KB，包含 **Magic UI 全量 80 个纯 MIT 组件**），并给出按模块与按单组件精准植入命令、调优参数与非 React 降级方案。
 
 ---
 
 ## 零、本地已内嵌模块清单与开源协议合规矩阵
 
-使用 `scripts/install_motion_kit.py` 可直接将所需模块拷入目标项目（默认落盘至 `src/components/motion-kit/`）：
+使用 `scripts/install_motion_kit.py` 可直接将所需模块或单个组件拷入目标项目（默认落盘至 `src/components/motion-kit/`）：
 
 | 本地模块名 | 对应上游仓库 | 内嵌方式 | 协议 | 目标项目按需依赖 | 包含核心资产 |
 |---|---|---|---|---|---|
 | `bezier-easing` | `gre/bezier-easing` | **完整内嵌上游源码** | MIT | 无（零依赖） | `index.js`、`index.d.ts`、`presets.ts`（四套黄金曲线） |
 | `liquid-glass` | `rdev/liquid-glass-react` | **完整内嵌上游源码** | MIT | `react` | `index.tsx`、`shader-utils.ts`、`utils.ts` |
 | `number-flow` | `barvian/number-flow` | **完整内嵌核心 + React 源码** | MIT | `react`, `esm-env`（或 `npm i @number-flow/react`） | `core/*`、`react/*` |
-| `magic-ui` | `magicuidesign/magicui` | **精选内嵌 7 个克制组件** | MIT | `motion`, `clsx`, `tailwind-merge` | `animated-circular-progress-bar`、`scroll-progress`、`blur-fade`、`border-beam`、`dock`、`dot-pattern`、`number-ticker` |
+| `magic-ui` | `magicuidesign/magicui` | **全量内嵌 80 个生产组件** | MIT | 按所选组件自动解析（详见 `CATALOG.md`） | 6 大类 80 个组件（布局/按钮/文本/卡片光效/背景纹理/媒体样机），支持 `--components` 精准点选 |
 | `motion-primitives` | `motiondivision/motion` | **MIT 即插即用原语** | MIT | `motion` | `springs.ts`、`AdaptiveShell.tsx`、`SpringTabs.tsx` |
 | `dnd-sortable` | `clauderic/dnd-kit` | **MIT 即插即用原语** | MIT | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` | `SortableList.tsx`（含 6px 防误触 + 键盘传感器 + DragOverlay） |
 | `micro-interactions` | 对应 `animate-ui` / `react-bits` 场景 | **原创 MIT 洁净室实现** | MIT | `motion` | `SpringSwitch.tsx`、`AsyncActionButton.tsx`、`CopyButton.tsx`、`StaggerHeading.tsx` |

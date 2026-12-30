@@ -200,6 +200,13 @@ def test_motion_kit_embedded_and_installer() -> None:
     listed = json.loads(res_list.stdout)
     assert set(listed.keys()) == set(modules.keys())
 
+    # 校验 magic-ui 全量 80 组件与 CATALOG.md 分类索引
+    assert (KIT_DIR / "magic-ui" / "CATALOG.md").is_file(), "magic-ui 缺少 CATALOG.md 分类索引"
+    res_magic = run_cmd([sys.executable, str(INSTALL_KIT), "--list-components", "magic-ui", "--json"])
+    assert res_magic.returncode == 0, f"--list-components magic-ui 失败: {res_magic.stderr}"
+    magic_info = json.loads(res_magic.stdout)
+    assert magic_info["count"] == 80, f"期望 magic-ui 80 个组件，实际 {magic_info['count']}"
+
     with tempfile.TemporaryDirectory() as tmp:
         proj = Path(tmp) / "target-app"
         proj.mkdir()
@@ -218,7 +225,27 @@ def test_motion_kit_embedded_and_installer() -> None:
         assert (proj / "src/components/motion-kit/liquid-glass/index.tsx").is_file()
         assert (proj / "src/components/motion-kit/micro-interactions/SpringSwitch.tsx").is_file()
 
-        # 未加 --force 时禁止覆盖已有模块
+        # 精准点选植入 magic-ui 单个/多个组件
+        res_pick = run_cmd(
+            [
+                sys.executable,
+                str(INSTALL_KIT),
+                "--project-dir",
+                str(proj),
+                "--modules",
+                "magic-ui",
+                "--components",
+                "bento-grid,marquee,animated-theme-toggler",
+            ]
+        )
+        assert res_pick.returncode == 0, f"magic-ui 精准点选植入失败: {res_pick.stderr}"
+        assert (proj / "src/components/motion-kit/magic-ui/bento-grid.tsx").is_file()
+        assert (proj / "src/components/motion-kit/magic-ui/marquee.tsx").is_file()
+        assert (proj / "src/components/motion-kit/magic-ui/animated-theme-toggler.tsx").is_file()
+        assert (proj / "src/components/motion-kit/magic-ui/LICENSE.txt").is_file()
+        assert not (proj / "src/components/motion-kit/magic-ui/globe.tsx").exists(), "精准点选不应拷入未选组件"
+
+        # 未加 --force 时禁止覆盖已有模块或组件
         res_dup = run_cmd(
             [
                 sys.executable,
@@ -231,7 +258,7 @@ def test_motion_kit_embedded_and_installer() -> None:
         )
         assert res_dup.returncode == 1, "未传 --force 时应拒绝覆盖已有模块"
 
-    print(f"[PASS] motion-kit 7 组内嵌源码完整性、MIT 协议文件与 install_motion_kit.py 植入自测通过")
+    print("[PASS] motion-kit 7 组内嵌源码（含 Magic UI 全量 80 组件）、MIT 协议与精准点选植入自测通过")
 
 
 def main() -> int:
@@ -239,7 +266,7 @@ def main() -> int:
     test_scaffold_all_presets()
     test_check_design_rules()
     test_motion_kit_embedded_and_installer()
-    print("\n🎉 墨构 (ui-craft) v1.1.0 全量自测 100% 通过！")
+    print("\n🎉 墨构 (ui-craft) v1.2.0 全量自测 100% 通过！")
     return 0
 
 

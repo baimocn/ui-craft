@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "modules": {
     "bezier-easing": {
       "title": "Bézier Easing 精确缓动引擎 + 四套黄金曲线预设",
@@ -26,12 +26,12 @@
       "summary": "完整内嵌 MIT 核心 Web Component 源码与 React 包装器，支持 Intl.NumberFormat 与 tabular-nums 稳稳对齐（也可直接 npm i @number-flow/react）。"
     },
     "magic-ui": {
-      "title": "Magic UI 精选 7 个克制微交互组件",
+      "title": "Magic UI 全量 80 个纯 MIT 组件库（含 6 大类 CATALOG 索引）",
       "mode": "vendored-upstream-mit",
       "upstream": "https://github.com/magicuidesign/magicui",
       "license": "MIT",
       "peerDeps": ["react", "motion", "clsx", "tailwind-merge"],
-      "summary": "精选内嵌环形进度条、滚动进度条、模糊淡入、克制边框流光、低对比点阵底图、悬浮 Dock 与数字递增器（已过滤高饱和 AI 味炫光组件）。"
+      "summary": "完整内嵌 Magic UI 全部 80 个纯 MIT 生产组件（布局/按钮/文本/卡片光效/背景纹理/媒体样机），支持通过 --components 按需精准点选单个组件植入。"
     },
     "motion-primitives": {
       "title": "Motion 弹簧物理与共享布局让位原语",

@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "墨构 (UI Craft)：融合六大厂官方设计规范、本地内嵌精选开源 UI 动效套件（motion-kit）、反 AI 味美学、静态门禁与多视口视觉闭环的全方位前端设计技能引擎",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "ui-craft",
-      "description": "全方位前端设计与视觉工程 Skill（v1.1）：六大厂官方设计规范路由 + DESIGN.md 脚手架 + 本地内嵌 7 组 MIT 开源动效套件（motion-kit）与一键植入工具 + 反 AI 模板味美学 + check_design.py 15 项静态门禁 + 多视口截图验收闭环。",
-      "version": "1.1.0",
+      "description": "全方位前端设计与视觉工程 Skill（v1.2）：六大厂官方设计规范路由 + DESIGN.md 脚手架 + 本地内嵌 7 组 MIT 开源动效套件（含 Magic UI 全量 80 组件与精准点选植入）+ 反 AI 模板味美学 + check_design.py 15 项静态门禁 + 多视口截图验收闭环。",
+      "version": "1.2.0",
       "author": {
         "name": "Mingsheng Fu (baimocn)"
       },

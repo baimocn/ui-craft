@@ -1,4 +1,4 @@
-# 墨构 (UI Craft v1.1) · 全方位前端设计与视觉工程技能引擎
+# 墨构 (UI Craft v1.2) · 全方位前端设计与视觉工程技能引擎
 
 `ui-craft`（墨构）是一套面向 Coding Agent（Antigravity / Claude Code / Codex / ZCode 等）的**全方位前端设计与视觉工程 Skill**。
 它告别「高级一点」「对齐一下」「颜色太土」的许愿式返工，把 **6 大厂公开官方设计规范 + 项目级 `DESIGN.md` 单一真相源 + 本地内嵌精简版开源 UI 动效组件套件 (`motion-kit`) + 反 AI 模板味美学准则 + 程序化静态设计门禁 + 真机多视口截图验收闭环** 沉淀为一条可复用、可校验的确定性工程流水线。
@@ -17,16 +17,16 @@
 
 ---
 
-## 二、本地内嵌精简版 UI 动效套件（`motion-kit`，706 MB → ~240 KB）
+## 二、本地内嵌精简版 UI 动效套件（`motion-kit`，706 MB → ~840 KB）
 
-我们对 8 个主流开源 UI 动效仓库逐一拉取并完成了**源码精简与开源协议合规审计**——剔除演示视频、文档站点与高饱和 AI 味特效，将真正高频实用的纯 MIT 核心源码与原语直接内嵌至 `skills/ui-craft/assets/motion-kit/`，并通过 `install_motion_kit.py` 按需植入任意前端项目：
+我们对 8 个主流开源 UI 动效仓库逐一拉取并完成了**源码精简与开源协议合规审计**——剔除演示视频、文档站点与测试样板，将纯 MIT 核心源码与 **Magic UI 全量 80 个不同功能组件**直接内嵌至 `skills/ui-craft/assets/motion-kit/`，并通过 `install_motion_kit.py` 支持按模块或 `--components` 精准点选植入任意前端项目：
 
 | 内嵌模块 | 对应上游仓库 | 内嵌模式 | 协议 | 核心可用资产 |
 | :--- | :--- | :--- | :--- | :--- |
 | **`bezier-easing`** | [`gre/bezier-easing`](https://github.com/gre/bezier-easing) | 完整内嵌上游源码 | MIT | 零依赖 4 控制点贝塞尔引擎 + `presets.ts`（4 套黄金缓动曲线） |
 | **`liquid-glass`** | [`rdev/liquid-glass-react`](https://github.com/rdev/liquid-glass-react) | 完整内嵌上游源码 | MIT | `index.tsx` / `shader-utils.ts` / `utils.ts`（零额外第三方依赖） |
 | **`number-flow`** | [`barvian/number-flow`](https://github.com/barvian/number-flow) | 完整内嵌 Core + React | MIT | 逐位数字滚动引擎 + `Intl.NumberFormat` + `tabular-nums` 对齐 |
-| **`magic-ui`** | [`magicuidesign/magicui`](https://github.com/magicuidesign/magicui) | 精选内嵌 7 组件源码 | MIT | 环形进度条、滚动进度条、模糊淡入、克制边框流光、悬浮 Dock、点阵底图、数字递增器 |
+| **`magic-ui`** | [`magicuidesign/magicui`](https://github.com/magicuidesign/magicui) | **全量内嵌 80 个生产组件** | MIT | 布局/按钮/文本/卡片光效/背景纹理/媒体样机 6 大类 80 组件（附 [`CATALOG.md`](./skills/ui-craft/assets/motion-kit/magic-ui/CATALOG.md) 索引，支持 `--components` 精准点选） |
 | **`motion-primitives`** | [`motiondivision/motion`](https://github.com/motiondivision/motion) | MIT 即插即用原语 | MIT | `AdaptiveShell`（侧栏/面板平滑让位）、`SpringTabs`（`layoutId`）、校准弹簧与 `reducedMotion` 提供者 |
 | **`dnd-sortable`** | [`clauderic/dnd-kit`](https://github.com/clauderic/dnd-kit) | MIT 即插即用原语 | MIT | `SortableList`（6px 防误触指针 + 键盘无障碍传感器 + `DragOverlay` 平滑落位） |
 | **`micro-interactions`** | 对应 `animate-ui` / `react-bits` 场景 | **原创 MIT 洁净室实现** | MIT | `SpringSwitch`（回弹开关）、`AsyncActionButton`（idle→loading→done）、`CopyButton`、`StaggerHeading` |
@@ -47,12 +47,12 @@ ui-craft/
 │   └── run_self_tests.py                    # 元数据、脚手架、门禁与 motion-kit 全量自测
 └── skills/ui-craft/
     ├── SKILL.md                             # 主路由入口与五步确定性工程闭环
-    ├── assets/motion-kit/                   # 本地内嵌精选开源源码与 MIT 原语（~240 KB）
+    ├── assets/motion-kit/                   # 本地内嵌纯 MIT 开源源码与原语（~840 KB）
     │   ├── manifest.json                    # 模块清单、协议与依赖元数据
     │   ├── bezier-easing/                   # MIT 上游完整内嵌 + 4 套黄金曲线
     │   ├── liquid-glass/                    # MIT 上游完整内嵌（零额外依赖）
     │   ├── number-flow/                     # MIT 上游核心 + React 包装器
-    │   ├── magic-ui/                        # MIT 上游精选 7 组件
+    │   ├── magic-ui/                        # MIT 上游全量 80 个组件 + CATALOG.md 分类索引
     │   ├── motion-primitives/               # Motion 共享布局与弹簧原语
     │   ├── dnd-sortable/                    # dnd-kit 无障碍拖拽排序原语
     │   └── micro-interactions/              # 原创 MIT 洁净室开关/态变按钮/复制/标题组件
@@ -85,11 +85,12 @@ python3 skills/ui-craft/scripts/scaffold_design_md.py \
   --name "Acme Console" \
   --stack "React + TypeScript + Tailwind CSS v4"
 
-# 3. 查看并按需植入本地内嵌的开源 UI 动效组件（motion-kit）
+# 3. 查看全部模块或展开查看 Magic UI 80 个组件，并按需精准植入目标项目
 python3 skills/ui-craft/scripts/install_motion_kit.py --list
+python3 skills/ui-craft/scripts/install_motion_kit.py --list-components magic-ui
 python3 skills/ui-craft/scripts/install_motion_kit.py \
   --project-dir /path/to/your-frontend-app \
-  --modules bezier-easing,motion-primitives,micro-interactions
+  --modules magic-ui --components bento-grid,marquee,animated-theme-toggler
 
 # 4. 运行程序化前端设计静态门禁（核验 DESIGN.md、魔法数字、裸色值、WCAG 对比度、AI 味与无障碍）
 python3 skills/ui-craft/scripts/check_design.py /path/to/your-frontend-app --preset saas
