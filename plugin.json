@@ -1,8 +1,8 @@
 {
   "name": "ui-craft",
   "displayName": "墨构 UI Craft",
-  "version": "1.0.0",
-  "description": "全方位前端设计与视觉工程技能引擎：内置 Apple HIG / Material Design 3 / Fluent 2 / IBM Carbon / Atlassian / Ant Design 六大厂官方设计规范路由与 DESIGN.md 单一真相源，集成 8 大顶级开源 UI 动效库选型调优指南、反 AI 模板味美学准则、程序化静态设计门禁与浏览器真机多视口视觉验收闭环。",
+  "version": "1.1.0",
+  "description": "全方位前端设计与视觉工程技能引擎：内置六大厂官方设计规范路由与 DESIGN.md 单一真相源，本地精简内嵌 7 组 MIT 开源 UI 动效组件与原语（motion-kit），集成反 AI 模板味美学、15 项静态设计门禁与真机多视口截图视觉验收闭环。",
   "author": {
     "name": "Mingsheng Fu (baimocn)",
     "url": "https://github.com/baimocn"

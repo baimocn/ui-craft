@@ -1,7 +1,7 @@
-# 墨构 (UI Craft v1.0) · 全方位前端设计与视觉工程技能引擎
+# 墨构 (UI Craft v1.1) · 全方位前端设计与视觉工程技能引擎
 
 `ui-craft`（墨构）是一套面向 Coding Agent（Antigravity / Claude Code / Codex / ZCode 等）的**全方位前端设计与视觉工程 Skill**。
-它告别「高级一点」「对齐一下」「颜色太土」的许愿式返工，把 **6 大厂公开官方设计规范 + 项目级 `DESIGN.md` 单一真相源 + 8 大顶级开源 UI 动效库选型手册 + 反 AI 模板味美学准则 + 程序化静态设计门禁 + 真机多视口截图验收闭环** 沉淀为一条可复用、可校验的确定性工程流水线。
+它告别「高级一点」「对齐一下」「颜色太土」的许愿式返工，把 **6 大厂公开官方设计规范 + 项目级 `DESIGN.md` 单一真相源 + 本地内嵌精简版开源 UI 动效组件套件 (`motion-kit`) + 反 AI 模板味美学准则 + 程序化静态设计门禁 + 真机多视口截图验收闭环** 沉淀为一条可复用、可校验的确定性工程流水线。
 
 ---
 
@@ -17,18 +17,22 @@
 
 ---
 
-## 二、集成 8 大顶级开源 UI 动效库选型指南
+## 二、本地内嵌精简版 UI 动效套件（`motion-kit`，706 MB → ~240 KB）
 
-针对微交互与动效，内置精确选型矩阵、代码范式、物理/缓动参数与非 React 降级方案（含强制 `prefers-reduced-motion` 兜底）：
+我们对 8 个主流开源 UI 动效仓库逐一拉取并完成了**源码精简与开源协议合规审计**——剔除演示视频、文档站点与高饱和 AI 味特效，将真正高频实用的纯 MIT 核心源码与原语直接内嵌至 `skills/ui-craft/assets/motion-kit/`，并通过 `install_motion_kit.py` 按需植入任意前端项目：
 
-1. **Liquid Glass React** (`rdev/liquid-glass-react`) — 液态玻璃折射质感（悬浮栏 / 品牌焦点）
-2. **Motion** (`motiondivision/motion`) — 弹簧物理与共享布局平滑让位（`layout` / `layoutId`）
-3. **NumberFlow** (`barvian/number-flow`) — 指标、金额、进度环逐位滚动与等宽对齐
-4. **dnd kit** (`clauderic/dnd-kit`) — 无障碍拖拽排序与相邻项平滑预让位
-5. **Animate UI** (`imskyleen/animate-ui`) — 开关回弹、等待→完成态按钮与 Radix/Base UI 无痛动效化
-6. **React Bits** (`DavidHDev/react-bits`) — 标题逐字入场与低速克制动态底图
-7. **Magic UI** (`magicuidesign/magic-ui`) — 复制按钮、平滑进度条等高频微交互组件
-8. **Bézier Easing** (`gre/bezier-easing`) — 双控制点精准缓动曲线与 4 套黄金节奏基线
+| 内嵌模块 | 对应上游仓库 | 内嵌模式 | 协议 | 核心可用资产 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`bezier-easing`** | [`gre/bezier-easing`](https://github.com/gre/bezier-easing) | 完整内嵌上游源码 | MIT | 零依赖 4 控制点贝塞尔引擎 + `presets.ts`（4 套黄金缓动曲线） |
+| **`liquid-glass`** | [`rdev/liquid-glass-react`](https://github.com/rdev/liquid-glass-react) | 完整内嵌上游源码 | MIT | `index.tsx` / `shader-utils.ts` / `utils.ts`（零额外第三方依赖） |
+| **`number-flow`** | [`barvian/number-flow`](https://github.com/barvian/number-flow) | 完整内嵌 Core + React | MIT | 逐位数字滚动引擎 + `Intl.NumberFormat` + `tabular-nums` 对齐 |
+| **`magic-ui`** | [`magicuidesign/magicui`](https://github.com/magicuidesign/magicui) | 精选内嵌 7 组件源码 | MIT | 环形进度条、滚动进度条、模糊淡入、克制边框流光、悬浮 Dock、点阵底图、数字递增器 |
+| **`motion-primitives`** | [`motiondivision/motion`](https://github.com/motiondivision/motion) | MIT 即插即用原语 | MIT | `AdaptiveShell`（侧栏/面板平滑让位）、`SpringTabs`（`layoutId`）、校准弹簧与 `reducedMotion` 提供者 |
+| **`dnd-sortable`** | [`clauderic/dnd-kit`](https://github.com/clauderic/dnd-kit) | MIT 即插即用原语 | MIT | `SortableList`（6px 防误触指针 + 键盘无障碍传感器 + `DragOverlay` 平滑落位） |
+| **`micro-interactions`** | 对应 `animate-ui` / `react-bits` 场景 | **原创 MIT 洁净室实现** | MIT | `SpringSwitch`（回弹开关）、`AsyncActionButton`（idle→loading→done）、`CopyButton`、`StaggerHeading` |
+
+> **为什么不对 `animate-ui` 与 `react-bits` 原样内嵌？**
+> 经核验，[`imskyleen/animate-ui`](https://github.com/imskyleen/animate-ui) 与 [`DavidHDev/react-bits`](https://github.com/DavidHDev/react-bits) 均采用 **MIT + Commons Clause**，允许在最终应用/网站中免费商用，但**禁止将组件源码原样打包再分发**。为严格遵守开源契约，本仓在 `micro-interactions/` 中提供了零侵权的原创 MIT 洁净室等价组件，同时在 `references/motion-libraries.md` 中保留了它们面向最终应用的官方 CLI 直装命令。
 
 ---
 
@@ -40,18 +44,28 @@ ui-craft/
 ├── .claude-plugin/marketplace.json          # Claude Code 插件清单
 ├── scripts/
 │   ├── sync_links.sh                        # 四端全局软链接一键同步
-│   └── run_self_tests.py                    # 仓库元数据、脚手架与静态门禁全量自测
+│   └── run_self_tests.py                    # 元数据、脚手架、门禁与 motion-kit 全量自测
 └── skills/ui-craft/
     ├── SKILL.md                             # 主路由入口与五步确定性工程闭环
+    ├── assets/motion-kit/                   # 本地内嵌精选开源源码与 MIT 原语（~240 KB）
+    │   ├── manifest.json                    # 模块清单、协议与依赖元数据
+    │   ├── bezier-easing/                   # MIT 上游完整内嵌 + 4 套黄金曲线
+    │   ├── liquid-glass/                    # MIT 上游完整内嵌（零额外依赖）
+    │   ├── number-flow/                     # MIT 上游核心 + React 包装器
+    │   ├── magic-ui/                        # MIT 上游精选 7 组件
+    │   ├── motion-primitives/               # Motion 共享布局与弹簧原语
+    │   ├── dnd-sortable/                    # dnd-kit 无障碍拖拽排序原语
+    │   └── micro-interactions/              # 原创 MIT 洁净室开关/态变按钮/复制/标题组件
     ├── references/                          # 按需懒加载专业参考卷
     │   ├── design-systems.md                # 六大厂官方规范参数卡与权责划分
     │   ├── layout-and-variables.md          # DESIGN.md 规范、双模 CSS 变量与零魔法数字
-    │   ├── motion-libraries.md              # 八大开源动效库实战手册与非 React 降级
+    │   ├── motion-libraries.md              # 本地内嵌套件、8 大动效库调优与非 React 降级
     │   ├── anti-slop-aesthetic.md           # 反 AI 模板味黑名单、60/30/10 色彩与中英混排
     │   └── visual-qa-loop.md                # 桌面/平板/移动三视口 DOM 探针与截图走查闭环
     └── scripts/
         ├── scaffold_design_md.py            # 按 preset 一键生成项目 DESIGN.md + design-tokens.css
-        └── check_design.py                  # 程序化前端设计静态质量门禁
+        ├── install_motion_kit.py            # 列出或一键拷入本地内嵌的 motion-kit 模块
+        └── check_design.py                  # 程序化前端设计静态质量门禁（15 项规则）
 ```
 
 ---
@@ -71,10 +85,16 @@ python3 skills/ui-craft/scripts/scaffold_design_md.py \
   --name "Acme Console" \
   --stack "React + TypeScript + Tailwind CSS v4"
 
-# 3. 运行程序化前端设计静态门禁（核验 DESIGN.md、魔法数字、裸色值、AI 味反模式与动效/无障碍）
+# 3. 查看并按需植入本地内嵌的开源 UI 动效组件（motion-kit）
+python3 skills/ui-craft/scripts/install_motion_kit.py --list
+python3 skills/ui-craft/scripts/install_motion_kit.py \
+  --project-dir /path/to/your-frontend-app \
+  --modules bezier-easing,motion-primitives,micro-interactions
+
+# 4. 运行程序化前端设计静态门禁（核验 DESIGN.md、魔法数字、裸色值、WCAG 对比度、AI 味与无障碍）
 python3 skills/ui-craft/scripts/check_design.py /path/to/your-frontend-app --preset saas
 
-# 4. 运行本仓库全量自测
+# 5. 运行本仓库全量自测
 python3 scripts/run_self_tests.py
 ```
 
@@ -82,4 +102,4 @@ python3 scripts/run_self_tests.py
 
 ## 五、许可证与致谢
 
-本仓库基于 [MIT License](./LICENSE) 开源；引用的 6 套公开官方设计规范与 8 个开源 UI 动效库致谢详见 [NOTICE](./NOTICE)。
+本仓库基于 [MIT License](./LICENSE) 开源；引用的 6 套公开官方设计规范、4 个完整/精选内嵌 MIT 开源项目完整版权声明以及 Commons Clause 合规边界详见 [NOTICE](./NOTICE)。

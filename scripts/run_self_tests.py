@@ -14,6 +14,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "skills" / "ui-craft"
 SCAFFOLD = SKILL_DIR / "scripts" / "scaffold_design_md.py"
 CHECK_DESIGN = SKILL_DIR / "scripts" / "check_design.py"
+INSTALL_KIT = SKILL_DIR / "scripts" / "install_motion_kit.py"
+KIT_DIR = SKILL_DIR / "assets" / "motion-kit"
 
 
 def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess[str]:
@@ -180,11 +182,64 @@ def test_check_design_rules() -> None:
     print("[PASS] check_design.py 全部 15 项核心静态门禁规则（含 WCAG 对比度与 AI 味拦截）自测通过")
 
 
+def test_motion_kit_embedded_and_installer() -> None:
+    manifest = json.loads((KIT_DIR / "manifest.json").read_text(encoding="utf-8"))
+    modules = manifest["modules"]
+    assert len(modules) == 7, f"期望 7 组内嵌动效模块，实际 {len(modules)} 组"
+
+    for mod_name, meta in modules.items():
+        mod_dir = KIT_DIR / mod_name
+        assert mod_dir.is_dir(), f"缺少内嵌模块目录: {mod_dir}"
+        src_files = [p for p in mod_dir.rglob("*") if p.is_file() and p.suffix in {".js", ".ts", ".tsx"}]
+        assert src_files, f"模块 {mod_name} 下未找到源码文件"
+        if meta["mode"] == "vendored-upstream-mit":
+            assert (mod_dir / "LICENSE.txt").is_file(), f"上游 MIT 模块 {mod_name} 缺少 LICENSE.txt"
+
+    res_list = run_cmd([sys.executable, str(INSTALL_KIT), "--list", "--json"])
+    assert res_list.returncode == 0, f"install_motion_kit --list 失败: {res_list.stderr}"
+    listed = json.loads(res_list.stdout)
+    assert set(listed.keys()) == set(modules.keys())
+
+    with tempfile.TemporaryDirectory() as tmp:
+        proj = Path(tmp) / "target-app"
+        proj.mkdir()
+        res_inst = run_cmd(
+            [
+                sys.executable,
+                str(INSTALL_KIT),
+                "--project-dir",
+                str(proj),
+                "--modules",
+                "bezier-easing,liquid-glass,micro-interactions",
+            ]
+        )
+        assert res_inst.returncode == 0, f"install_motion_kit 植入失败: {res_inst.stderr}"
+        assert (proj / "src/components/motion-kit/bezier-easing/presets.ts").is_file()
+        assert (proj / "src/components/motion-kit/liquid-glass/index.tsx").is_file()
+        assert (proj / "src/components/motion-kit/micro-interactions/SpringSwitch.tsx").is_file()
+
+        # 未加 --force 时禁止覆盖已有模块
+        res_dup = run_cmd(
+            [
+                sys.executable,
+                str(INSTALL_KIT),
+                "--project-dir",
+                str(proj),
+                "--modules",
+                "bezier-easing",
+            ]
+        )
+        assert res_dup.returncode == 1, "未传 --force 时应拒绝覆盖已有模块"
+
+    print(f"[PASS] motion-kit 7 组内嵌源码完整性、MIT 协议文件与 install_motion_kit.py 植入自测通过")
+
+
 def main() -> int:
     test_manifests_and_links()
     test_scaffold_all_presets()
     test_check_design_rules()
-    print("\n🎉 墨构 (ui-craft) v1.0.0 全量自测 100% 通过！")
+    test_motion_kit_embedded_and_installer()
+    print("\n🎉 墨构 (ui-craft) v1.1.0 全量自测 100% 通过！")
     return 0
 
 

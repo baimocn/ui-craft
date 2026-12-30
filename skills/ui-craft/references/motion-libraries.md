@@ -1,6 +1,24 @@
-# 八大开源 UI 动效库选型指南与缓动调优手册
+# 八大开源 UI 动效库选型指南与本地内嵌套件（`motion-kit`）手册
 
-好动效的核心不是「炫技转圈」，而是**解释空间关系、消除状态跳变、提供物理触感**。本卷收录 8 个高质量开源 UI 动效库，按交互需求精准匹配，并给出非 React 降级方案与性能红线。
+好动效的核心不是「炫技转圈」，而是**解释空间关系、消除状态跳变、提供物理触感**。本卷基于对 8 个上游开源仓库的源码与协议审计，将可合法内嵌的高价值核心源码精简沉淀到本地 `assets/motion-kit/`（从 ~706 MB 原始仓库裁剪至 ~240 KB），并给出按需植入命令、调优参数与非 React 降级方案。
+
+---
+
+## 零、本地已内嵌模块清单与开源协议合规矩阵
+
+使用 `scripts/install_motion_kit.py` 可直接将所需模块拷入目标项目（默认落盘至 `src/components/motion-kit/`）：
+
+| 本地模块名 | 对应上游仓库 | 内嵌方式 | 协议 | 目标项目按需依赖 | 包含核心资产 |
+|---|---|---|---|---|---|
+| `bezier-easing` | `gre/bezier-easing` | **完整内嵌上游源码** | MIT | 无（零依赖） | `index.js`、`index.d.ts`、`presets.ts`（四套黄金曲线） |
+| `liquid-glass` | `rdev/liquid-glass-react` | **完整内嵌上游源码** | MIT | `react` | `index.tsx`、`shader-utils.ts`、`utils.ts` |
+| `number-flow` | `barvian/number-flow` | **完整内嵌核心 + React 源码** | MIT | `react`, `esm-env`（或 `npm i @number-flow/react`） | `core/*`、`react/*` |
+| `magic-ui` | `magicuidesign/magicui` | **精选内嵌 7 个克制组件** | MIT | `motion`, `clsx`, `tailwind-merge` | `animated-circular-progress-bar`、`scroll-progress`、`blur-fade`、`border-beam`、`dock`、`dot-pattern`、`number-ticker` |
+| `motion-primitives` | `motiondivision/motion` | **MIT 即插即用原语** | MIT | `motion` | `springs.ts`、`AdaptiveShell.tsx`、`SpringTabs.tsx` |
+| `dnd-sortable` | `clauderic/dnd-kit` | **MIT 即插即用原语** | MIT | `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` | `SortableList.tsx`（含 6px 防误触 + 键盘传感器 + DragOverlay） |
+| `micro-interactions` | 对应 `animate-ui` / `react-bits` 场景 | **原创 MIT 洁净室实现** | MIT | `motion` | `SpringSwitch.tsx`、`AsyncActionButton.tsx`、`CopyButton.tsx`、`StaggerHeading.tsx` |
+
+> **开源协议合规说明**：经实仓审查，`imskyleen/animate-ui` 与 `DavidHDev/react-bits` 采用 **MIT + Commons Clause**，明确禁止将原组件打包再分发于公开模板包中；因此本 Skill 严格不复制其源码，改由 `micro-interactions/` 提供零侵权的原创 MIT 等价组件。若用户希望在**最终自有应用**中直装官方原版，可直接执行下方对应的官方 CLI（Commons Clause 允许在终端应用中免费商用）。
 
 ---
 

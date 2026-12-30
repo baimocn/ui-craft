@@ -1,15 +1,15 @@
 ---
 name: ui-craft
-version: 1.0.0
+version: 1.1.0
 description: >-
   墨构（UI Craft）：全方位前端设计与视觉工程技能引擎。
   当用户需要设计、新建、重构或精修任何前端界面（官网/Landing Page、移动端 H5/App、SaaS 管理后台、数据看板、效率与协作工具、组件库或交互动效）时激活。
   内置 Apple HIG / Material Design 3 / Microsoft Fluent 2 / IBM Carbon / Atlassian / Ant Design 六大厂官方设计规范路由与项目级 DESIGN.md / Design Tokens 单一真相源，
-  集成 8 大开源 UI 动效库选型调优指南、反 AI 模板味美学准则、程序化静态设计门禁（check_design.py）以及真机浏览器多视口渲染截图视觉验收闭环。
+  本地内嵌精简版开源 UI 动效组件套件（motion-kit：Liquid Glass / Bézier Easing / NumberFlow / Magic UI 精选 + Motion/dnd-kit 原语 + 洁净室微交互）、反 AI 模板味美学准则、程序化静态设计门禁（check_design.py）以及真机浏览器多视口渲染截图视觉验收闭环。
   纯后端逻辑、纯脚本工具或无界面数据计算任务不激活本 Skill。
 ---
 
-# 墨构（UI Craft v1.0）· 全方位前端设计与视觉工程引擎
+# 墨构（UI Craft v1.1）· 全方位前端设计与视觉工程引擎
 
 本 Skill 终结「高级一点」「对齐一下」「颜色太土」这类许愿式前端返工，用**大厂公开设计体系 + 统一 Design Tokens + 克制的开源微交互 + 静态门禁 + 真机多视口截图闭环**，把前端审美和工程交付变成可复用、可校验的确定性流程。
 
@@ -61,18 +61,27 @@ python3 <SKILL_DIR>/scripts/scaffold_design_md.py \
 
 ---
 
-## 第三步：精准选型 8 大开源 UI 动效库（按需挂载，绝不堆砌）
+## 第三步：精准选型与一键植入本地内嵌动效套件（`motion-kit`）
 
-当页面需要高水准微交互或空间反馈时，打开 [`references/motion-libraries.md`](references/motion-libraries.md)，按具体交互诉求挑选最匹配项（非 React 项目遵循卷内纯 CSS / WAAPI / Vue 等价降级方案）：
+本 Skill 已在本地 [`assets/motion-kit/`](assets/motion-kit/manifest.json) 去芜存菁内嵌 7 组 MIT 开源源码与原语（从原始 706 MB 精选压缩至 ~240 KB），需要高水准微交互或空间反馈时，先打开 [`references/motion-libraries.md`](references/motion-libraries.md)，再用 [`scripts/install_motion_kit.py`](scripts/install_motion_kit.py) 按需植入目标项目（非 React 项目遵循卷内纯 CSS / WAAPI / Vue 等价降级方案）：
 
-- **液态折射质感**（悬浮栏 / 品牌焦点徽章）：`liquid-glass-react`
-- **弹簧与共享布局让位**（侧栏折叠、Tab 指示条、面板改宽相邻元素平滑移位）：`motion`
-- **数字逐位滚动与等宽对齐**（KPI 指标、进度环、金额与倒计时）：`@number-flow/react`
-- **无障碍拖拽排序与提前让位**（看板列、列表重排）：`@dnd-kit/core` + `@dnd-kit/sortable`
-- **开关回弹与等待→完成态按钮**（Radix / Base UI 无痛动效化）：`@animate-ui/react`
-- **标题逐字入场与低速克制动态底图**（Hero 视觉聚焦而不抢戏）：`react-bits`
-- **高频即用微交互组件**（复制按钮反馈、平滑进度条等）：`magic-ui`
-- **精准掌控起步/减速节奏**（双控制点贝塞尔曲线调优）：`bezier-easing`
+```bash
+# 查看全部本地内嵌动效模块、协议与依赖说明
+python3 <SKILL_DIR>/scripts/install_motion_kit.py --list
+
+# 按需植入指定模块到目标前端项目（绝不整包堆砌）
+python3 <SKILL_DIR>/scripts/install_motion_kit.py \
+  --project-dir <目标项目根目录> \
+  --modules bezier-easing,motion-primitives,micro-interactions
+```
+
+- **液态折射质感**（悬浮栏 / 品牌焦点徽章）：内嵌 `liquid-glass`（`rdev/liquid-glass-react` MIT 核心源码，零额外依赖）
+- **弹簧与共享布局让位**（侧栏折叠、Tab 指示条、面板改宽相邻元素平滑移位）：内嵌 `motion-primitives`（配套 `motion`）
+- **数字逐位滚动与等宽对齐**（KPI 指标、进度环、金额与倒计时）：内嵌 `number-flow`（`barvian/number-flow` MIT 核心 + React 源码）
+- **无障碍拖拽排序与提前让位**（看板列、列表重排）：内嵌 `dnd-sortable`（配套 `@dnd-kit/core` + `@dnd-kit/sortable`）
+- **高频即用微交互组件**（环形/滚动进度条、模糊淡入、低对比点阵底图、Dock、克制边框流光）：内嵌 `magic-ui`（`magicuidesign/magicui` MIT 精选 7 组件）
+- **开关回弹 / 态变按钮 / 复制按钮 / 标题入场**：内嵌 `micro-interactions`（原创 MIT 洁净室组件，合规替代受 Commons Clause 限制二次打包的 `animate-ui` / `react-bits`；若目标应用需官方原版可按参考卷用官方 CLI 直装）
+- **精准掌控起步/减速节奏**（双控制点贝塞尔曲线调优）：内嵌 `bezier-easing`（`gre/bezier-easing` MIT 完整引擎 + 四套黄金预设）
 
 ---
 
